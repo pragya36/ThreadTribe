@@ -1,0 +1,184 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 2rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--primary-rgb), 0.05) 0%, transparent 70%);
+}
+
+.heroTitle {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  color: var(--foreground);
+  margin-bottom: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.heroSubtitle {
+  font-family: var(--font-inter), sans-serif;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 400;
+  max-width: 700px;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3rem;
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.sectionLabel::before,
+.sectionLabel::after {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--primary);
+  opacity: 0.5;
+}
+
+.cta {
+  display: inline-flex;
+  padding: 1rem 2.5rem;
+  background: var(--primary);
+  color: #000;
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--primary);
+}
+
+.cta:hover {
+  background: transparent;
+  color: var(--primary);
+  box-shadow: 0 0 20px rgba(var(--primary-rgb), 0.3);
+}
+
+.editorialGrid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.bentoCard {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bentoCard:hover {
+  border-color: var(--primary);
+  transform: scale(0.99);
+}
+
+.bentoLarge {
+  grid-column: span 8;
+  height: 600px;
+}
+
+.bentoSmall {
+  grid-column: span 4;
+  height: 600px;
+}
+
+.cardContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 3rem;
+  background: linear-gradient(0deg, var(--background) 0%, transparent 100%);
+  z-index: 2;
+}
+
+.cardTitle {
+  font-family: var(--font-outfit), sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.scrollIndicator {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0.4;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--primary), transparent);
+}
+
+@media (max-width: 1024px) {
+  .editorialGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .bentoLarge, .bentoSmall {
+    grid-column: span 1;
+    height: 450px;
+  }
+
+  .cardTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-top: 8rem;
+    justify-content: flex-start;
+  }
+
+  .heroTitle {
+    font-size: 4rem;
+  }
+  
+  .cardContent {
+    padding: 2rem;
+  }
+}
